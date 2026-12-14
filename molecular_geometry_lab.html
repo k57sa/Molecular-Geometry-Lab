@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مختبر تعليمي تفاعلي لتعلّم هندسة الجزيئات ونظرية تنافر أزواج إلكترونات التكافؤ.">
+<title>مختبر هندسة الجزيئات | Molecular Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#07111f;--panel:#101f33;--panel2:#132740;--line:#27415f;--text:#edf6ff;--muted:#a9bfd4;--cyan:#56d8f5;--blue:#4d8dff;--gold:#ffc96b;--green:#65dfb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#153457 0,transparent 34%),var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;line-height:1.8}
+header{padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #213751;background:#081525d9;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.logo{font-weight:700;font-size:1.2rem}.logo span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.92rem}nav a:hover{color:var(--cyan)}
+.hero{padding:65px max(5vw,20px) 42px;max-width:1250px;margin:auto}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.4px}.hero h1{font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.25;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:720px;font-size:1.08rem}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:0;border-radius:12px;padding:11px 19px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(110deg,var(--cyan),#78aaff);color:#061322}.btn.secondary{background:#172b43;color:var(--text);border:1px solid var(--line)}
+main{max-width:1250px;margin:auto;padding:0 20px 70px}.section{margin:36px 0 54px}.section-title{font-size:1.65rem;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 20px}
+.lab{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.viewer-card,.info-card,.content-card,.quiz-card{background:linear-gradient(145deg,#12243a,#0c1b2e);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0003}
+.viewer-head{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.viewer-head strong{font-size:1.05rem}.pill{color:var(--cyan);background:#12374a;padding:4px 10px;border-radius:99px;font-size:.8rem}
+#scene{height:390px;position:relative;background:radial-gradient(ellipse at center,#173957,#091625 70%);cursor:grab}#scene:active{cursor:grabbing}#scene canvas{display:block;width:100%;height:100%}.scene-hint{position:absolute;bottom:12px;right:14px;color:#c5d8e8;font-size:.78rem;background:#07111fb8;padding:5px 10px;border-radius:8px;pointer-events:none}
+.viewer-controls{padding:13px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}.viewer-controls button,.shape-list button{background:#172d46;color:var(--text);border:1px solid #2b4969;padding:8px 12px;border-radius:10px;font:inherit;cursor:pointer}.viewer-controls button:hover,.shape-list button.active{border-color:var(--cyan);color:var(--cyan)}
+.info-card{padding:20px}.info-card h3{margin:0 0 5px;font-size:1.45rem}.formula{font-size:1.7rem;color:var(--gold);font-weight:700;direction:ltr;text-align:right}.info-card p{color:var(--muted)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.fact{background:#0a192a;border:1px solid #203a56;border-radius:12px;padding:10px}.fact small{display:block;color:var(--muted)}.fact b{color:var(--cyan)}
+.shape-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.content-card{padding:18px}.content-card h3{margin:0 0 8px;color:var(--cyan)}.content-card p{margin:0;color:var(--muted)}.number{width:32px;height:32px;border-radius:10px;background:#12374a;color:var(--cyan);display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.type{background:#10243a;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:center}.type b{display:block;color:var(--cyan)}.type span{font-size:.86rem;color:var(--muted)}
+.quiz-card{padding:22px}.question{font-size:1.12rem;font-weight:600;margin-bottom:14px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#142940;color:var(--text);font:inherit;cursor:pointer;text-align:right}.answer:hover{border-color:var(--cyan)}.answer.correct{border-color:var(--green);background:#12392f}.answer.wrong{border-color:#ff8b8b;background:#3b2028}#feedback{min-height:32px;color:var(--gold);margin-top:12px}.quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:28px 20px;border-top:1px solid #203750}
+@media(max-width:850px){.lab{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.types{grid-template-columns:repeat(2,1fr)}#scene{height:330px}}
+@media(max-width:520px){header{align-items:flex-start;gap:10px;flex-direction:column}nav{gap:12px}.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.hero{padding-top:42px}.facts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">⚛ <span>MOLECULAR</span> LAB</div><nav><a href="#lab">المختبر</a><a href="#learn">التعلّم</a><a href="#shapes">الأشكال</a><a href="#quiz">اختبر نفسك</a></nav></header>
+<section class="hero">
+ <div class="eyebrow">مختبر الكيمياء التفاعلي</div>
+ <h1>اكتشف <span>هندسة الجزيئات</span><br>من زاوية مختلفة</h1>
+ <p>ادخل إلى العالم ثلاثي الأبعاد للجزيئات. اختر جزيئًا، ودوّره، وتأمّل كيف يحدد تنافر أزواج الإلكترونات شكله الهندسي وزواياه.</p>
+ <div class="hero-actions"><a class="btn" href="#lab" style="text-decoration:none">ابدأ التجربة ←</a><a class="btn secondary" href="#learn" style="text-decoration:none">تعرّف على النظرية</a></div>
+</section>
+<main>
+<section class="section" id="lab">
+ <h2 class="section-title">المختبر ثلاثي الأبعاد</h2><p class="sub">اسحب داخل النموذج لتدويره، واستخدم عجلة الفأرة للتقريب والإبعاد.</p>
+ <div class="lab">
+  <div class="viewer-card"><div class="viewer-head"><strong id="modelTitle">جزيء الماء</strong><span class="pill">3D INTERACTIVE</span></div><div id="scene"><div class="scene-hint">اسحب بالماوس للتدوير • عجلة الفأرة للتقريب</div></div><div class="viewer-controls"><button id="resetView">إعادة ضبط العرض</button><button id="toggleLabels">إظهار / إخفاء أسماء الذرات</button><button id="autoRotate">إيقاف الدوران التلقائي</button></div></div>
+  <aside class="info-card"><div class="eyebrow">الجزيء المختار</div><h3 id="shapeTitle">الشكل المنحني</h3><div class="formula" id="formula">H₂O</div><p id="description">تتنافر أزواج الإلكترونات حول ذرة الأكسجين، ويؤدي وجود زوجين منفردين إلى انحناء شكل الجزيء.</p><div class="facts"><div class="fact"><small>زاوية الرابطة</small><b id="angle">104.5°</b></div><div class="fact"><small>الأزواج المنفردة</small><b id="lone">2</b></div><div class="fact"><small>الذرات المرتبطة بالمركز</small><b id="bonded">2</b></div><div class="fact"><small>التصنيف VSEPR</small><b id="vsepr">AX₂E₂</b></div></div><p id="why">الزوجان المنفردان يشغلان حيزًا أكبر من الأزواج الرابطة، فيضغطان زاوية H–O–H.</p><div class="eyebrow">اختر جزيئًا آخر</div><div class="shape-list" id="shapeButtons"></div></aside>
+ </div>
+</section>
+<section class="section" id="learn"><h2 class="section-title">كيف يتحدد شكل الجزيء؟</h2><p class="sub">الفكرة الأساسية: أزواج الإلكترونات تتنافر، لذلك تتباعد قدر الإمكان.</p>
+ <div class="grid">
+  <article class="content-card"><div class="number">١</div><h3>أزواج إلكترونات التكافؤ</h3><p>توجد إلكترونات التكافؤ في المستوى الخارجي للذرة، وقد تشارك في تكوين الروابط أو تبقى أزواجًا منفردة.</p></article>
+  <article class="content-card"><div class="number">٢</div><h3>التنافر الإلكتروني</h3><p>تتنافر مناطق كثافة الإلكترونات حول الذرة المركزية، فتنتظم بحيث تقل قوى التنافر بينها قدر الإمكان.</p></article>
+  <article class="content-card"><div class="number">٣</div><h3>تأثير الأزواج المنفردة</h3><p>غالبًا يكون تنافر الزوج المنفرد أقوى من تنافر الزوج الرابط، ولذلك قد تتغير زوايا الروابط.</p></article>
+ </div>
+</section>
+<section class="section" id="shapes"><h2 class="section-title">الأشكال الهندسية الأساسية</h2><p class="sub">تعرّف على أشهر الأشكال وأمثلتها.</p>
+ <div class="types">
+  <div class="type"><b>خطي</b><span>180° • CO₂</span></div><div class="type"><b>مثلثي مستوٍ</b><span>120° • BF₃</span></div><div class="type"><b>رباعي السطوح</b><span>109.5° • CH₄</span></div><div class="type"><b>هرمي ثلاثي</b><span>≈107° • NH₃</span></div><div class="type"><b>منحني</b><span>104.5° • H₂O</span></div>
+ </div>
+</section>
+<section class="section" id="quiz"><h2 class="section-title">اختبر فهمك</h2><p class="sub">اختر الإجابة الصحيحة لتحصل على نتيجتك فورًا.</p>
+ <div class="quiz-card"><div class="eyebrow" id="qCount">السؤال 1 من 5</div><div class="question" id="question">ما الشكل الهندسي لجزيء الميثان CH₄؟</div><div class="answers" id="answers"></div><div id="feedback" aria-live="polite"></div><div class="quiz-footer"><span id="score">النقاط: 0</span><button class="btn" id="nextQuestion">السؤال التالي</button></div></div>
+</section>
+</main>
+<footer>مختبر هندسة الجزيئات • تعلّم الكيمياء بالتجربة والاستكشاف</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const data=[
+{id:'h2o',title:'جزيء الماء',shape:'الشكل المنحني',formula:'H₂O',angle:'104.5°',lone:'2',bonded:'2',vsepr:'AX₂E₂',desc:'تتنافر أزواج الإلكترونات حول ذرة الأكسجين، ويؤدي وجود زوجين منفردين إلى انحناء شكل الجزيء.',why:'الزوجان المنفردان يشغلان حيزًا أكبر من الأزواج الرابطة، فيضغطان زاوية H–O–H.',atoms:[['O',0,0,0],['H',-0.85,0.55,0],['H',0.85,0.55,0]],bonds:[[0,1],[0,2]]},
+{id:'co2',title:'جزيء ثاني أكسيد الكربون',shape:'الشكل الخطي',formula:'CO₂',angle:'180°',lone:'0',bonded:'2',vsepr:'AX₂',desc:'ترتبط ذرة الكربون المركزية بذرتي أكسجين في اتجاهين متعاكسين.',why:'وجود منطقتين رابطتين حول الذرة المركزية يجعلهما تتباعدان بزاوية 180°.',atoms:[['C',0,0,0],['O',-1.15,0,0],['O',1.15,0,0]],bonds:[[0,1],[0,2]]},
+{id:'bf3',title:'جزيء ثلاثي فلوريد البورون',shape:'مثلثي مستوٍ',formula:'BF₃',angle:'120°',lone:'0',bonded:'3',vsepr:'AX₃',desc:'ترتبط ذرة البورون بثلاث ذرات فلور في مستوى واحد.',why:'تتوزع ثلاث مناطق إلكترونية حول البورون في مستوى واحد بزوايا متساوية مقدارها 120°.',atoms:[['B',0,0,0],['F',1,0,0],['F',-0.5,0.87,0],['F',-0.5,-0.87,0]],bonds:[[0,1],[0,2],[0,3]]},
+{id:'ch4',title:'جزيء الميثان',shape:'رباعي السطوح',formula:'CH₄',angle:'109.5°',lone:'0',bonded:'4',vsepr:'AX₄',desc:'تحيط أربع ذرات هيدروجين بذرة كربون مركزية في ترتيب ثلاثي الأبعاد.',why:'تتباعد الروابط الأربع في الفراغ لتقليل التنافر، فتتجه نحو رؤوس رباعي السطوح.',atoms:[['C',0,0,0],['H',1,1,1],['H',-1,-1,1],['H',-1,1,-1],['H',1,-1,-1]],bonds:[[0,1],[0,2],[0,3],[0,4]]},
+{id:'nh3',title:'جزيء الأمونيا',shape:'هرمي ثلاثي',formula:'NH₃',angle:'≈107°',lone:'1',bonded:'3',vsepr:'AX₃E',desc:'ترتبط ثلاث ذرات هيدروجين بذرة نيتروجين مركزية، ويبقى عليها زوج إلكتروني منفرد.',why:'الزوج المنفرد يسبب تنافرًا أكبر، فيقلل زاوية الروابط عن زاوية رباعي السطوح المثالية.',atoms:[['N',0,0,0.25],['H',1,0,-0.5],['H',-0.5,0.87,-0.5],['H',-0.5,-0.87,-0.5]],bonds:[[0,1],[0,2],[0,3]]}
+];
+const sceneEl=document.querySelector('#scene');const scene=new THREE.Scene();scene.background=new THREE.Color(0x091625);
+const camera=new THREE.PerspectiveCamera(42,sceneEl.clientWidth/sceneEl.clientHeight,.1,100);camera.position.set(3.5,2.5,5.5);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(sceneEl.clientWidth,sceneEl.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;sceneEl.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,1.5));const light=new THREE.DirectionalLight(0xffffff,2.2);light.position.set(4,5,6);scene.add(light);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=1.1;
+const group=new THREE.Group();scene.add(group);let labelsOn=true;const labelSprites=[];
+const colors={C:0x555f70,O:0xf05b68,H:0xeaf4ff,B:0xf0c35e,F:0x72db9c,N:0x668fff};
+function labelSprite(text,color){const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(4,15,28,.82)';x.beginPath();x.roundRect(5,5,118,54,15);x.fill();x.fillStyle='#fff';x.font='bold 34px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(text,64,32);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));s.scale.set(.58,.29,1);return s}
+function clearGroup(){while(group.children.length){const o=group.children.pop();if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}}labelSprites.length=0}
+function build(d){clearGroup();const pts=d.atoms.map(a=>new THREE.Vector3(a[1],a[2],a[3]));d.bonds.forEach(([a,b])=>{const start=pts[a],end=pts[b],dir=new THREE.Vector3().subVectors(end,start);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,dir.length(),20),new THREE.MeshStandardMaterial({color:0x9bb6ca,metalness:.45,roughness:.35}));mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());group.add(mesh)});
+d.atoms.forEach((a,i)=>{const atom=new THREE.Mesh(new THREE.SphereGeometry(a[0]==='H'?.22:.34,32,24),new THREE.MeshStandardMaterial({color:colors[a[0]]||0xaaaaaa,metalness:.22,roughness:.25}));atom.position.copy(pts[i]);group.add(atom);const glow=new THREE.Mesh(new THREE.SphereGeometry(a[0]==='H'?.235:.36,24,18),new THREE.MeshBasicMaterial({color:colors[a[0]]||0xffffff,transparent:true,opacity:.10}));glow.position.copy(pts[i]);group.add(glow);const s=labelSprite(a[0],colors[a[0]]);s.position.copy(pts[i]).add(new THREE.Vector3(0,.42,0));group.add(s);labelSprites.push(s)});
+const box=new THREE.Box3().setFromObject(group);const center=box.getCenter(new THREE.Vector3());group.position.sub(center);controls.target.set(0,0,0);camera.position.set(3.5,2.5,5.5);controls.update();
+document.querySelector('#modelTitle').textContent=d.title;document.querySelector('#shapeTitle').textContent=d.shape;document.querySelector('#formula').textContent=d.formula;document.querySelector('#angle').textContent=d.angle;document.querySelector('#lone').textContent=d.lone;document.querySelector('#bonded').textContent=d.bonded;document.querySelector('#vsepr').textContent=d.vsepr;document.querySelector('#description').textContent=d.desc;document.querySelector('#why').textContent=d.why;labelSprites.forEach(s=>s.visible=labelsOn)}
+let current=0;const buttons=document.querySelector('#shapeButtons');data.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d.formula;b.addEventListener('click',()=>select(i));buttons.appendChild(b)});
+function select(i){current=i;[...buttons.children].forEach((b,j)=>b.classList.toggle('active',i===j));build(data[i])}
+document.querySelector('#resetView').onclick=()=>{camera.position.set(3.5,2.5,5.5);controls.target.set(0,0,0);controls.update()};
+document.querySelector('#toggleLabels').onclick=()=>{labelsOn=!labelsOn;labelSprites.forEach(s=>s.visible=labelsOn)};
+document.querySelector('#autoRotate').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.target.textContent=controls.autoRotate?'إيقاف الدوران التلقائي':'تشغيل الدوران التلقائي'};
+function resize(){const w=sceneEl.clientWidth,h=sceneEl.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(sceneEl);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();select(0);
+const qs=[
+{q:'ما الشكل الهندسي لجزيء الميثان CH₄؟',a:['خطي','رباعي السطوح','منحني','هرمي ثلاثي'],c:1,e:'أربع مناطق رابطة تتباعد في الفراغ لتكوّن شكلًا رباعي السطوح.'},
+{q:'كم تبلغ زاوية الروابط في جزيء CO₂؟',a:['104.5°','120°','180°','109.5°'],c:2,e:'جزيء CO₂ خطي، وزاوية O–C–O تساوي 180°.'},
+{q:'ما سبب انحناء جزيء الماء؟',a:['وجود زوجين منفردين على الأكسجين','عدم وجود روابط','وجود ذرتي أكسجين','كبر ذرات الهيدروجين'],c:0,e:'الزوجان المنفردان على الأكسجين يؤثران في اتجاه الروابط ويجعلان الشكل منحنيًا.'},
+{q:'ما نظرية VSEPR؟',a:['نظرية سرعة التفاعل','نظرية تنافر أزواج إلكترونات التكافؤ','نظرية الروابط الفلزية','نظرية الذوبان'],c:1,e:'تفسر النظرية ترتيب مناطق كثافة الإلكترونات حول الذرة المركزية.'},
+{q:'ما الشكل الهندسي لجزيء BF₃؟',a:['هرمي ثلاثي','رباعي السطوح','مثلثي مستوٍ','منحني'],c:2,e:'ثلاث مناطق رابطة حول البورون تنتظم في مستوى واحد بزاوية 120°.'}
+];let qi=0,score=0,answered=false;
+function renderQ(){answered=false;const q=qs[qi];document.querySelector('#qCount').textContent=`السؤال ${qi+1} من ${qs.length}`;document.querySelector('#question').textContent=q.q;document.querySelector('#feedback').textContent='';document.querySelector('#score').textContent=`النقاط: ${score}`;document.querySelector('#nextQuestion').textContent=qi===qs.length-1?'إعادة الاختبار':'السؤال التالي';const box=document.querySelector('#answers');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(answered)return;answered=true;if(i===q.c){score++;b.classList.add('correct');document.querySelector('#feedback').textContent='إجابة صحيحة! أحسنت. '+q.e}else{b.classList.add('wrong');box.children[q.c].classList.add('correct');document.querySelector('#feedback').textContent='ليست الإجابة الصحيحة. '+q.e}document.querySelector('#score').textContent=`النقاط: ${score}`};box.appendChild(b)})}
+document.querySelector('#nextQuestion').onclick=()=>{if(qi===qs.length-1){qi=0;score=0}else qi++;renderQ()};renderQ();
+</script>
+</body></html>
